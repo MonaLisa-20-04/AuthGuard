@@ -1,4 +1,6 @@
 # AuthGuard – Login Attempt Monitor
+<img width="1895" height="918" alt="image" src="https://github.com/user-attachments/assets/81287e8c-dd71-443b-807a-2a7e9acce7c6" />
+
 
 ## Overview
 AuthGuard is a beginner-friendly, client-side cybersecurity simulation. It monitors failed logins, locks an account after repeated failures, raises security alerts and shows everything on an admin dashboard.
