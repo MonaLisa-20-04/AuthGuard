@@ -1,0 +1,342 @@
+/* ============================================================
+   AuthGuard – Login Attempt Monitor  |  stylesheet
+   ============================================================ */
+
+/* ---- CSS custom properties -------------------------------- */
+:root {
+  --bg:      #070d1f;
+  --panel:   #0e1630;
+  --panel2:  #121d3d;
+  --line:    #1f2d52;
+  --text:    #e6ecff;
+  --muted:   #8a98bd;
+  --cyan:    #38d6ff;
+  --blue:    #3b82f6;
+  --green:   #22c55e;
+  --red:     #ef4444;
+  --amber:   #f59e0b;
+}
+
+/* ---- Reset / base ----------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+code {
+  background: var(--panel2);
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--cyan);
+}
+
+/* ---- Buttons ---------------------------------------------- */
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--blue);
+  color: #fff;
+  border: 0;
+  padding: 12px;
+  width: 100%;
+  font-weight: 600;
+}
+
+.primary:disabled {
+  background: #2a3a63;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--cyan);
+  padding: 7px 14px;
+}
+
+.ghost.wide {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.danger {
+  background: rgba(239, 68, 68, .12);
+  color: #ff8a8a;
+  border-color: rgba(239, 68, 68, .4);
+  padding: 10px;
+  width: 100%;
+}
+
+/* ============================================================
+   LOGIN VIEW
+   ============================================================ */
+.split {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 24px;
+}
+
+.login-side { max-width: 440px; width: 100%; margin: auto; }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+h1 { font-size: 1.7rem; margin: 28px 0 20px; }
+
+label { display: block; margin: 14px 0 6px; font-weight: 600; font-size: .9rem; }
+
+input, select {
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: inherit;
+}
+
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 80px; }
+.pw-wrap button { position: absolute; right: 4px; top: 4px; border: 0; }
+
+.counter { margin: 14px 0; color: var(--muted); }
+
+.msg { min-height: 22px; margin-top: 12px; font-size: .9rem; }
+.msg.err { color: #ff8a8a; }
+.msg.ok  { color: var(--green); }
+
+.banner {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, .12);
+  border: 1px solid rgba(245, 158, 11, .5);
+  color: var(--amber);
+}
+
+.hint { color: var(--muted); font-size: .85rem; margin-top: 18px; }
+
+.info-side {
+  background: linear-gradient(160deg, var(--panel), #0a1128);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, .4);
+}
+
+.radar { position: relative; height: 260px; display: grid; place-items: center; }
+
+.ring { position: absolute; border: 1px solid var(--line); border-radius: 50%; }
+.r1 { width: 120px; height: 120px; border-color: var(--cyan); }
+.r2 { width: 190px; height: 190px; }
+.r3 { width: 250px; height: 250px; }
+
+.core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 24px var(--cyan);
+}
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.info-grid div {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: .85rem;
+}
+
+.notice { color: var(--muted); font-size: .8rem; margin: 10px 0 0; }
+
+/* ============================================================
+   DASHBOARD VIEW
+   ============================================================ */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand.small { font-size: 1.1rem; }
+.brand.small small {
+  display: block;
+  font-size: .7rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.nav-right { display: flex; gap: 12px; align-items: center; }
+
+.live { color: var(--green); font-size: .8rem; }
+.live::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  margin-right: 6px;
+}
+
+.chip {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: .85rem;
+}
+
+.dash { max-width: 1280px; margin: auto; padding: 24px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+}
+
+.card span   { color: var(--muted); font-size: .85rem; }
+.card strong { display: block; font-size: 2rem; }
+
+.card.ok   strong { color: var(--green); }
+.card.bad  strong { color: var(--red); }
+.card.warn strong { color: var(--amber); }
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.panel h3 { margin: 0 0 12px; font-size: 1rem; }
+
+.filters { display: flex; gap: 10px; margin-bottom: 12px; }
+.filters select { width: 170px; }
+
+.table-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+
+th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 8px;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+td { padding: 9px 8px; border-top: 1px solid var(--line); }
+
+.badge { padding: 2px 10px; border-radius: 20px; font-size: .78rem; }
+.badge.ok  { background: rgba(34, 197, 94, .15); color: var(--green); }
+.badge.bad { background: rgba(239, 68, 68, .15);  color: #ff8a8a; }
+
+.empty { color: var(--muted); padding: 12px 0; }
+
+.acct {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+.acct:first-child { border-top: 0; }
+
+.tag       { padding: 2px 10px; border-radius: 20px; font-size: .78rem; }
+.tag.ok    { background: rgba(34, 197, 94, .15);  color: var(--green); }
+.tag.lock  { background: rgba(245, 158, 11, .15); color: var(--amber); }
+
+/* ---- Security alert cards --------------------------------- */
+.alert {
+  border-left: 3px solid var(--red);
+  background: var(--panel2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: .85rem;
+}
+
+/* Medium severity — amber accent (H-1 FIX: high severity now also has its own accent) */
+.alert.med  { border-color: var(--amber); }
+
+/* High severity — red accent, matches the critical threat level */
+.alert.high { border-color: var(--red); background: rgba(239, 68, 68, .08); }
+
+.alert small { color: var(--muted); display: block; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .split  { grid-template-columns: 1fr; }
+  .stats  { grid-template-columns: 1fr 1fr; }
+  .cols   { grid-template-columns: 1fr; }
+  .info-side { order: 2; }
+}
+
+/* L-4 FIX: also suppress keyframe animations, not only transitions */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

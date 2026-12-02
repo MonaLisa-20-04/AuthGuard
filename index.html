@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthGuard – Login Attempt Monitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOGIN VIEW ============ -->
+<main id="loginView" class="split">
+  <section class="login-side">
+    <div class="brand"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#38d6ff" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>AuthGuard</span></div>
+    <h1>Sign in to your account</h1>
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="username">Username</label>
+      <input id="username" type="text" placeholder="admin" maxlength="30">
+      <label for="password">Password</label>
+      <div class="pw-wrap">
+        <input id="password" type="password" placeholder="Enter your password" maxlength="64">
+        <button type="button" id="togglePw" class="ghost" aria-label="Show or hide password">Show</button>
+      </div>
+      <div id="lockBanner" class="banner hidden" role="alert" aria-live="assertive"></div>
+      <div id="formMsg" class="msg" role="status"></div>
+      <div class="counter">Failed attempts: <strong id="attemptCounter">0 / 5</strong></div>
+      <button type="submit" id="loginBtn" class="primary">Sign in</button>
+    </form>
+    <p class="hint">Demo accounts: <code>admin</code> / <code>Admin@123</code> and <code>analyst</code> / <code>Analyst@123</code></p>
+  </section>
+
+  <section class="info-side">
+    <div class="radar"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core"></span></div>
+    <div class="info-grid">
+      <div>Counts consecutive failed sign-ins per account</div>
+      <div>Locks an account for 30 seconds after 5 failures</div>
+      <div>Raises alerts for rapid or repeated failures</div>
+      <div>Keeps a persistent activity log (no passwords)</div>
+    </div>
+    <p class="notice">Educational simulation. Rules run in your browser and use localStorage, so this is not production-secure. It does not detect real network attacks. Real authentication and rate limiting must be enforced on a backend.</p>
+  </section>
+</main>
+
+<!-- ============ DASHBOARD VIEW ============ -->
+<div id="dashView" class="hidden">
+  <header class="nav">
+    <div class="brand small"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#38d6ff" stroke-width="1.8"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><span>AuthGuard</span><small>Login Attempt Monitor</small></div></div>
+    <div class="nav-right"><span class="live">Live</span><span id="sessionUser" class="chip"></span><button id="logoutBtn" class="ghost">Log out</button></div>
+  </header>
+
+  <main class="dash">
+    <h2>Security dashboard</h2>
+    <section class="stats">
+      <div class="card"><span>Total attempts</span><strong id="statTotal">0</strong></div>
+      <div class="card ok"><span>Successful</span><strong id="statOk">0</strong></div>
+      <div class="card bad"><span>Failed</span><strong id="statFail">0</strong></div>
+      <div class="card warn"><span>Suspicious alerts</span><strong id="statAlerts">0</strong></div>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <div class="filters">
+          <input id="searchBox" type="search" placeholder="Search by username" aria-label="Search by username">
+          <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option value="Successful">Successful</option><option value="Failed">Failed</option></select>
+        </div>
+        <div class="table-wrap">
+          <table aria-label="Login activity history">
+            <thead><tr><th>Status</th><th>Username</th><th>Attempt type</th><th>Date</th><th>Time</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel"><h3>Account status</h3><div id="accountList"></div></section>
+        <section class="panel"><h3>Security alerts</h3><div id="alertList"></div>
+          <p class="notice">Alerts come from simple rules (3 failures in 20 s, 5 consecutive failures). Simulated detection only.</p></section>
+        <section class="panel"><h3>Reset options</h3>
+          <button id="clearHistoryBtn" class="danger">Clear activity history</button>
+          <p class="notice">Clears the log and alerts only. Lockouts and failed counters are untouched.</p>
+          <button id="resetCountersBtn" class="ghost wide">Reset failed counters</button>
+          <p class="notice">Resets counters for unlocked accounts. Locked accounts stay locked until the timer ends.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
